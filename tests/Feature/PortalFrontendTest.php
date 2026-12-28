@@ -2,10 +2,18 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PortalFrontendTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed();
+    }
     public function test_home_page_renders_successfully(): void
     {
         $response = $this->get(route('home'));
@@ -20,7 +28,7 @@ class PortalFrontendTest extends TestCase
         $response = $this->get(route('profil'));
 
         $response->assertStatus(200);
-        $response->assertSee('Visi & Misi', false);
+        $response->assertSee('Visi & Misi');
         $response->assertSee('Nilai Dasar Insan Poltekpar');
     }
 
@@ -38,7 +46,7 @@ class PortalFrontendTest extends TestCase
         $response = $this->get(route('wisata.show', 'jelajah-dapur-rempah-pastry-nusantara'));
 
         $response->assertStatus(200);
-        $response->assertSee('Jelajah Dapur Rempah & Pastry Nusantara', false);
+        $response->assertSee('Jelajah Dapur Rempah & Pastry Nusantara');
         $response->assertSee('Rencana Kegiatan (Itinerary)');
     }
 

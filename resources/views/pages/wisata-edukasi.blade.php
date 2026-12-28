@@ -260,8 +260,8 @@
     <script>
         function wisataPage() {
             return {
-                q: '',
-                active: 'all',
+                q: @js($initialQuery ?? ''),
+                active: @js($initialCategory ?? 'all'),
                 categories: @js($categories),
                 packages: @js($packages),
                 gallery: @js($gallery),

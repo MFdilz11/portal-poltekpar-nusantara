@@ -168,7 +168,7 @@
                     </div>
 
                     {{-- Galeri Terkait --}}
-                    @if (!empty($relatedGallery))
+                    @if ($relatedGallery->isNotEmpty())
                         <article class="bg-surface-lowest rounded-2xl border border-outline-variant p-6 sm:p-8 shadow-soft">
                             <div class="flex items-center justify-between gap-4 mb-5">
                                 <h2 class="font-headline text-xl font-bold text-on-surface">Dokumentasi Kegiatan Terkait</h2>
@@ -268,7 +268,7 @@
     </section>
 
     {{-- Paket Wisata Edukasi Lainnya --}}
-    @if (!empty($relatedPackages))
+    @if ($relatedPackages->isNotEmpty())
         <section class="py-14 sm:py-16 bg-surface-lowest border-t border-outline-variant">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <x-section-heading

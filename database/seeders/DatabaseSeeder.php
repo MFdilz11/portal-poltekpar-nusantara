@@ -15,11 +15,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::updateOrCreate(
+            ['email' => 'admin@poltekparnusantara.ac.id'],
+            [
+                'name' => 'Administrator Poltekpar',
+                'role' => 'admin',
+                'password' => 'password',
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            TourPackageSeeder::class,
+            TourGallerySeeder::class,
+            StudyProgramSeeder::class,
+            NewsAnnouncementSeeder::class,
+            FacilitySeeder::class,
+            SiteProfileSeeder::class,
         ]);
     }
 }
