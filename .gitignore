@@ -1,0 +1,10 @@
+/vendor
+/node_modules
+/public/build
+/public/hot
+.env
+.env.backup
+.env.production
+*.key
+mcp.local.json
+.stitch-secrets

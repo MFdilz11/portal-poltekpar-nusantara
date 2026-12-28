@@ -1,0 +1,101 @@
+<!-- Tabs (Navigation) -->
+
+<!-- Variant: Horizontal -->
+<div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: tabs-horizontal -->
+      <div
+        data-component-id="tabs-horizontal"
+        data-component-type="tabs"
+        data-component-variant="horizontal"
+        class="w-full"
+      >
+        <div role="tablist" aria-label="Kategori Paket Wisata Edukasi" class="flex flex-wrap items-center gap-gutter-sm">
+          <button
+            role="tab"
+            id="tab-semua"
+            aria-selected="true"
+            aria-controls="panel-semua"
+            tabindex="0"
+            class="px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Semua</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-hospitality"
+            aria-selected="false"
+            aria-controls="panel-hospitality"
+            tabindex="-1"
+            class="px-gutter-md py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Hospitality</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-kuliner"
+            aria-selected="false"
+            aria-controls="panel-kuliner"
+            tabindex="-1"
+            class="px-gutter-md py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg">Kuliner</span>
+          </button>
+        </div>
+
+        <div
+          role="tabpanel"
+          id="panel-semua"
+          aria-labelledby="tab-semua"
+          tabindex="0"
+          class="mt-gutter-lg"
+        >
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Menampilkan seluruh paket wisata edukasi Politeknik Pariwisata Nusantara.</p>
+        </div>
+      </div>
+    </div>
+
+<!-- Variant: With Icon -->
+<div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: tabs-with-icon -->
+      <div
+        data-component-id="tabs-with-icon"
+        data-component-type="tabs"
+        data-component-variant="with-icon"
+        class="w-full"
+      >
+        <div role="tablist" aria-label="Kategori dengan ikon" class="flex flex-wrap items-center gap-gutter-sm">
+          <button
+            role="tab"
+            id="tab-budaya"
+            aria-selected="true"
+            aria-controls="panel-budaya"
+            tabindex="0"
+            class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">temple_buddhist</span>
+            <span data-design-text-token="label-lg">Budaya</span>
+          </button>
+          <button
+            role="tab"
+            id="tab-ekowisata"
+            aria-selected="false"
+            aria-controls="panel-ekowisata"
+            tabindex="-1"
+            class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label text-label-lg transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">forest</span>
+            <span data-design-text-token="label-lg">Ekowisata</span>
+          </button>
+        </div>
+
+        <div
+          role="tabpanel"
+          id="panel-budaya"
+          aria-labelledby="tab-budaya"
+          tabindex="0"
+          class="mt-gutter-lg"
+        >
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Paket wisata edukasi pelestarian budaya dan kearifan lokal Nusantara.</p>
+        </div>
+      </div>
+    </div>

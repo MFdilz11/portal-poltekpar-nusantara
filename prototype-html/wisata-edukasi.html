@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paket Wisata Edukasi & Galeri - Politeknik Pariwisata Nusantara</title>
+  <meta name="description" content="Daftar paket wisata edukasi Politeknik Pariwisata Nusantara dengan filter kategori, pencarian, dan galeri foto.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        primary: '#0F4C5C','primary-deep': '#0A3742','on-primary': '#FFFFFF','primary-container': '#DCF5FF','on-primary-container': '#003542',
+        secondary: '#D99B26','on-secondary': '#0F2A33','secondary-container': '#FFEEDA','on-secondary-container': '#432C00',
+        surface: '#F8FAFC','surface-lowest': '#FFFFFF','surface-low': '#EFF1F3','surface-mid': '#EAF2F6','surface-high': '#DCE4E7',
+        'on-surface': '#1E293B','on-surface-variant': '#475569', outline: '#70787C','outline-variant': '#DCE4E7',
+        'inverse-surface': '#001F28','inverse-on-surface': '#F9FDFF', success:'#15803D','success-container':'#DCFCE7','on-success-container':'#166534'
+      }, fontFamily:{display:['"Plus Jakarta Sans"','sans-serif'],headline:['"Plus Jakarta Sans"','sans-serif'],title:['"Plus Jakarta Sans"','sans-serif'],body:['"Inter"','sans-serif'],label:['"Plus Jakarta Sans"','sans-serif']},
+      boxShadow:{soft:'0 2px 10px rgba(15,76,92,0.06)',lift:'0 8px 24px rgba(15,76,92,0.10)'} } } }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;line-height:1;vertical-align:middle}[x-cloak]{display:none!important}body{overflow-x:hidden}</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased overflow-x-hidden">
+<div class="min-h-screen flex flex-col">
+  <header x-data="{open:false}" class="sticky top-0 z-50 bg-surface-lowest/95 backdrop-blur border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 sm:h-20 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-3 min-w-0" aria-label="Beranda Politeknik Pariwisata Nusantara">
+          <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 7V9H21V7L12 2Z" fill="currentColor"/><path d="M5 11V18H8V11H5ZM10.5 11V18H13.5V11H10.5ZM16 11V18H19V11H16Z" fill="currentColor"/><path d="M2 20H22V22H2V20Z" fill="#D99B26"/></svg>
+          </div>
+          <div class="min-w-0 leading-tight"><p class="font-headline text-sm sm:text-base font-bold text-on-surface truncate">Politeknik Pariwisata</p><p class="font-label text-[11px] sm:text-xs font-semibold tracking-widest text-primary uppercase">Nusantara</p></div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Navigasi utama"><a href="index.html" class="font-label text-sm font-semibold text-on-surface-variant hover:text-primary py-2 transition-colors">Beranda</a><a href="profil.html" class="font-label text-sm font-semibold text-on-surface-variant hover:text-primary py-2 transition-colors">Profil</a><a href="index.html#program-studi" class="font-label text-sm font-semibold text-on-surface-variant hover:text-primary py-2 transition-colors">Program Studi</a><a href="index.html#berita" class="font-label text-sm font-semibold text-on-surface-variant hover:text-primary py-2 transition-colors">Berita</a><a href="wisata-edukasi.html" class="font-label text-sm font-semibold text-primary border-b-2 border-primary py-2">Wisata Edukasi</a></nav>
+        <div class="flex items-center gap-2">
+          <a href="wisata-edukasi.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label text-sm font-semibold hover:bg-primary-deep transition-colors shadow-soft"><span>Jelajahi Wisata</span></a>
+          <button @click="open=!open" :aria-expanded="open.toString()" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-mid" aria-label="Buka menu navigasi"><span class="material-symbols-outlined" x-text="open ? 'close' : 'menu'">menu</span></button>
+        </div>
+      </div>
+      <div id="mobile-nav" x-show="open" x-cloak x-transition.origin.top class="lg:hidden border-t border-outline-variant py-3">
+        <nav class="flex flex-col gap-1" aria-label="Navigasi seluler"><a href="index.html" class="block px-3 py-2.5 rounded-lg font-label text-sm font-semibold text-on-surface-variant hover:bg-surface-mid">Beranda</a><a href="profil.html" class="block px-3 py-2.5 rounded-lg font-label text-sm font-semibold text-on-surface-variant hover:bg-surface-mid">Profil</a><a href="index.html#program-studi" class="block px-3 py-2.5 rounded-lg font-label text-sm font-semibold text-on-surface-variant hover:bg-surface-mid">Program Studi</a><a href="index.html#berita" class="block px-3 py-2.5 rounded-lg font-label text-sm font-semibold text-on-surface-variant hover:bg-surface-mid">Berita</a><a href="wisata-edukasi.html" class="block px-3 py-2.5 rounded-lg font-label text-sm font-semibold bg-primary-container text-on-primary-container">Wisata Edukasi</a>
+          <a href="wisata-edukasi.html" class="mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label text-sm font-semibold">Jelajahi Wisata Edukasi</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1">
+    <section class="bg-surface-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <nav aria-label="Breadcrumb" class="font-body text-sm text-on-surface-variant mb-4 flex items-center gap-2">
+          <a href="index.html" class="hover:text-primary transition-colors">Beranda</a><span>/</span><span class="text-primary font-medium">Wisata Edukasi</span>
+        </nav>
+        <div class="max-w-3xl">
+          <span class="font-label text-xs font-semibold tracking-widest uppercase text-secondary">Modul Khusus</span>
+          <h1 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface mt-3 leading-tight">Paket Wisata Edukasi &amp; Galeri</h1>
+          <p class="font-body text-base sm:text-lg text-on-surface-variant mt-4 leading-relaxed">Rasakan pengalaman belajar langsung di lingkungan kampus vokasi pariwisata. Pilih paket tematik untuk sekolah, komunitas, maupun instansi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10 sm:py-14 bg-surface" x-data="wisataPage()" x-init="init()">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Filter bar -->
+        <div class="bg-surface-lowest rounded-xl border border-outline-variant p-4 sm:p-5 shadow-soft mb-8">
+          <div class="flex flex-col lg:flex-row lg:items-end gap-4">
+            <div class="flex-1">
+              <label for="cari-paket" class="block font-label text-xs font-semibold text-on-surface mb-2">Cari paket wisata</label>
+              <div class="relative">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">search</span>
+                <input id="cari-paket" type="search" x-model="q" placeholder="Cari nama paket, mis. kuliner..." class="w-full h-11 pl-10 pr-4 rounded-lg border-outline-variant bg-surface-low font-body text-sm text-on-surface focus:border-primary focus:ring-primary" />
+              </div>
+            </div>
+            <div class="flex-1">
+              <p class="block font-label text-xs font-semibold text-on-surface mb-2">Filter kategori</p>
+              <div class="flex flex-wrap gap-2" role="tablist" aria-label="Kategori paket">
+                <template x-for="cat in categories" :key="cat.value">
+                  <button type="button" role="tab" @click="active=cat.value" :aria-selected="(active===cat.value).toString()"
+                    :class="active===cat.value ? 'bg-primary text-on-primary border-primary' : 'bg-surface-low text-on-surface-variant border-outline-variant hover:border-primary hover:text-primary'"
+                    class="px-4 h-10 rounded-full border font-label text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap">
+                    <span x-text="cat.label"></span>
+                  </button>
+                </template>
+              </div>
+            </div>
+            <div class="lg:pb-0">
+              <button type="button" @click="reset()" class="h-10 px-4 rounded-lg border border-outline-variant text-on-surface-variant font-label text-sm font-semibold hover:bg-surface-mid inline-flex items-center gap-2">
+                <span class="material-symbols-outlined text-base">restart_alt</span><span>Reset</span>
+              </button>
+            </div>
+          </div>
+          <p class="mt-4 font-body text-sm text-on-surface-variant">Menampilkan <span class="font-semibold text-primary" x-text="filtered().length"></span> paket.</p>
+        </div>
+
+        <!-- Package grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <template x-for="p in filtered()" :key="p.slug">
+            <article class="bg-surface-lowest rounded-xl border border-outline-variant overflow-hidden shadow-soft hover:shadow-lift transition-shadow flex flex-col h-full">
+              <div class="relative aspect-[4/3] bg-surface-high overflow-hidden">
+                <img :src="p.img" :alt="p.title" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-surface-lowest/95 text-primary font-label text-xs font-semibold shadow-sm" x-text="p.categoryLabel"></span>
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-[11px] font-semibold">Tersedia</span>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-on-surface-variant font-body text-xs">
+                  <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-base text-primary">schedule</span><span x-text="p.duration"></span></span>
+                  <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-base text-primary">group</span><span x-text="'Min. ' + p.min + ' orang'"></span></span>
+                </div>
+                <h2 class="font-title text-lg font-semibold text-on-surface leading-snug" x-text="p.title"></h2>
+                <p class="font-body text-sm text-on-surface-variant leading-relaxed flex-1" x-text="p.summary"></p>
+                <p class="font-body text-xs text-on-surface-variant flex items-start gap-1"><span class="material-symbols-outlined text-base text-primary shrink-0">location_on</span><span x-text="p.location"></span></p>
+                <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-3 mt-auto">
+                  <div><p class="font-label text-[11px] text-on-surface-variant uppercase tracking-wide">Mulai dari</p><p class="font-title text-base font-bold text-primary"><span x-text="p.price"></span><span class="text-xs font-medium text-on-surface-variant"> /orang</span></p></div>
+                  <a :href="'detail-paket.html?paket=' + p.slug" class="inline-flex items-center px-4 py-2 rounded-lg bg-primary text-on-primary font-label text-xs font-semibold hover:bg-primary-deep transition-colors">Lihat Detail</a>
+                </div>
+              </div>
+            </article>
+          </template>
+        </div>
+
+        <div x-show="filtered().length === 0" x-cloak class="mt-6 bg-surface-lowest border border-outline-variant rounded-xl p-10 text-center">
+          <span class="material-symbols-outlined text-5xl text-outline mb-3">search_off</span>
+          <h3 class="font-title text-lg font-semibold text-on-surface">Paket tidak ditemukan</h3>
+          <p class="font-body text-sm text-on-surface-variant mt-2">Coba kata kunci lain atau pilih kategori "Semua Paket".</p>
+          <button @click="reset()" class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label text-sm font-semibold">Reset Filter</button>
+        </div>
+      </div>
+
+      <!-- Galeri -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8">
+          <div class="max-w-2xl">
+            <span class="font-label text-xs font-semibold tracking-widest uppercase text-primary">Dokumentasi Kegiatan</span>
+            <h2 class="font-headline text-2xl sm:text-3xl font-bold text-on-surface mt-3">Galeri Wisata Edukasi</h2>
+            <p class="font-body text-base text-on-surface-variant mt-3">Momen belajar seru peserta dari berbagai sekolah dan instansi di lingkungan kampus kami.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <template x-for="(g, idx) in gallery" :key="idx">
+            <button type="button" @click="openLightbox(idx)" class="group text-left bg-surface-lowest rounded-xl border border-outline-variant overflow-hidden shadow-soft hover:shadow-lift transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <div class="relative aspect-[4/3] bg-surface-high overflow-hidden">
+                <img :src="g.img" :alt="g.title" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                <div class="absolute inset-0 bg-inverse-surface/0 group-hover:bg-inverse-surface/20 transition-colors flex items-center justify-center">
+                  <span class="w-11 h-11 rounded-full bg-surface-lowest/90 text-primary flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lift"><span class="material-symbols-outlined">zoom_in</span></span>
+                </div>
+              </div>
+              <div class="p-4">
+                <p class="font-label text-[11px] font-semibold text-primary uppercase tracking-wide" x-text="g.category"></p>
+                <h3 class="font-title text-base font-semibold text-on-surface mt-1" x-text="g.title"></h3>
+                <p class="font-body text-xs text-on-surface-variant mt-1" x-text="g.date"></p>
+              </div>
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div x-show="lightboxOpen" x-cloak x-transition.opacity class="fixed inset-0 z-[80] bg-inverse-surface/90 flex items-center justify-center p-4" @keydown.escape.window="closeLightbox()" @click.self="closeLightbox()" role="dialog" aria-modal="true" aria-label="Pratinjau foto galeri">
+        <div class="relative w-full max-w-5xl" @click.stop>
+          <div class="flex items-center justify-between gap-4 mb-3 text-white">
+            <div class="min-w-0">
+              <p class="font-label text-xs text-secondary uppercase tracking-wide" x-text="gallery[lbIndex]?.category"></p>
+              <h3 class="font-title text-base sm:text-lg font-semibold truncate" x-text="gallery[lbIndex]?.title"></h3>
+            </div>
+            <button @click="closeLightbox()" class="w-10 h-10 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0" aria-label="Tutup pratinjau"><span class="material-symbols-outlined">close</span></button>
+          </div>
+          <div class="relative bg-black/30 rounded-xl overflow-hidden">
+            <img :src="gallery[lbIndex]?.img" :alt="gallery[lbIndex]?.title" class="w-full max-h-[75vh] object-contain mx-auto">
+            <button @click="prev()" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center" aria-label="Foto sebelumnya"><span class="material-symbols-outlined">chevron_left</span></button>
+            <button @click="next()" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center" aria-label="Foto berikutnya"><span class="material-symbols-outlined">chevron_right</span></button>
+          </div>
+          <p class="text-center font-body text-sm text-surface-high mt-3"><span x-text="lbIndex+1"></span> / <span x-text="gallery.length"></span> <span class="mx-2">•</span> <span x-text="gallery[lbIndex]?.date"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function wisataPage(){
+        return {
+          q:'', active:'all',
+          categories:[
+            {value:'all',label:'Semua Paket'},
+            {value:'hospitality',label:'Hospitality'},
+            {value:'kuliner',label:'Kuliner'},
+            {value:'budaya',label:'Budaya'},
+            {value:'ekowisata',label:'Ekowisata'},
+          ],
+          packages:[
+            {slug:'jelajah-dapur-rempah-pastry-nusantara',title:'Jelajah Dapur Rempah & Pastry Nusantara',category:'kuliner',categoryLabel:'Kuliner',summary:'Praktik langsung meracik bumbu autentik dan teknik plating modern bersama chef instruktur.',duration:'1 Hari (08.00–16.00 WIB)',price:'Rp 350.000',min:20,location:'Lab Kuliner Kampus Utama',img:'https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1200&auto=format&fit=crop'},
+            {slug:'hospitality-immersion-table-manner',title:'Hospitality Immersion & Table Manner',category:'hospitality',categoryLabel:'Hospitality',summary:'Simulasi layanan front office hotel berbintang, tata graha, dan etika jamuan resmi.',duration:'2 Hari 1 Malam',price:'Rp 750.000',min:20,location:'Teaching Hotel Nusantara',img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1200&auto=format&fit=crop'},
+            {slug:'napak-tilas-kriya-batik-seni-budaya',title:'Napak Tilas Kriya Batik & Seni Budaya',category:'budaya',categoryLabel:'Budaya',summary:'Kunjungan kampung batik, lokakarya membatik, dan pengenalan seni pertunjukan tradisi.',duration:'1 Hari',price:'Rp 275.000',min:25,location:'Kampung Batik Mitra & Kampus',img:'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?q=80&w=1200&auto=format&fit=crop'},
+            {slug:'jelajah-desa-ekowisata-konservasi',title:'Jelajah Desa Ekowisata & Konservasi',category:'ekowisata',categoryLabel:'Ekowisata',summary:'Kunjungan edukatif ke desa binaan untuk belajar pengelolaan wisata berkelanjutan.',duration:'1 Hari',price:'Rp 300.000',min:20,location:'Desa Wisata Binaan Lembang',img:'https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1200&auto=format&fit=crop'},
+          ],
+          gallery:[
+            {img:'https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1400&auto=format&fit=crop',title:'Lokakarya Dapur Rempah',category:'Kuliner',date:'12 November 2026'},
+            {img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=1400&auto=format&fit=crop',title:'Simulasi Front Office',category:'Hospitality',date:'5 November 2026'},
+            {img:'https://images.unsplash.com/photo-1596402184320-417e7178b2cd?q=80&w=1400&auto=format&fit=crop',title:'Praktik Membatik Peserta',category:'Budaya',date:'28 Oktober 2026'},
+            {img:'https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1400&auto=format&fit=crop',title:'Studi Lapangan Ekowisata',category:'Ekowisata',date:'20 Oktober 2026'},
+            {img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=1400&auto=format&fit=crop',title:'Sesi Plating & Penyajian',category:'Kuliner',date:'14 Oktober 2026'},
+            {img:'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1400&auto=format&fit=crop',title:'Penyerahan Sertifikat Peserta',category:'Hospitality',date:'2 Oktober 2026'},
+          ],
+          lightboxOpen:false, lbIndex:0,
+          filtered(){
+            const q=this.q.toLowerCase().trim();
+            return this.packages.filter(p=>{
+              const matchCat = this.active==='all' || p.category===this.active;
+              const hay = (p.title+' '+p.summary+' '+p.categoryLabel).toLowerCase();
+              const matchQ = !q || hay.includes(q);
+              return matchCat && matchQ;
+            });
+          },
+          reset(){ this.q=''; this.active='all'; },
+          openLightbox(i){ this.lbIndex=i; this.lightboxOpen=true; document.body.style.overflow='hidden'; },
+          closeLightbox(){ this.lightboxOpen=false; document.body.style.overflow=''; },
+          next(){ this.lbIndex = (this.lbIndex + 1) % this.gallery.length; },
+          prev(){ this.lbIndex = (this.lbIndex - 1 + this.gallery.length) % this.gallery.length; },
+          init(){
+            window.addEventListener('keydown', (e)=>{
+              if(!this.lightboxOpen) return;
+              if(e.key==='ArrowRight') this.next();
+              if(e.key==='ArrowLeft') this.prev();
+            });
+          }
+        }
+      }
+    </script>
+
+  </main>
+  <footer class="bg-inverse-surface text-inverse-on-surface pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/15">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 7V9H21V7L12 2Z" fill="currentColor"/><path d="M5 11V18H8V11H5ZM10.5 11V18H13.5V11H10.5ZM16 11V18H19V11H16Z" fill="currentColor"/><path d="M2 20H22V22H2V20Z" fill="#D99B26"/></svg></div>
+            <div class="leading-tight"><p class="font-headline font-bold text-sm">Politeknik Pariwisata</p><p class="font-label text-[11px] tracking-widest text-secondary uppercase font-semibold">Nusantara</p></div>
+          </div>
+          <p class="font-body text-sm text-surface-high leading-relaxed">Perguruan tinggi vokasi negeri unggulan di bidang perhotelan, seni kuliner, konvensi acara, dan usaha perjalanan wisata.</p>
+        </div>
+        <div>
+          <h3 class="font-title text-base font-semibold text-secondary mb-4">Tautan Cepat</h3>
+          <ul class="space-y-2 font-body text-sm text-surface-high">
+            <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="profil.html" class="hover:text-white transition-colors">Profil &amp; Visi Misi</a></li>
+            <li><a href="wisata-edukasi.html" class="hover:text-white transition-colors">Paket Wisata Edukasi</a></li>
+            <li><a href="detail-paket.html" class="hover:text-white transition-colors">Detail Paket Unggulan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-title text-base font-semibold text-secondary mb-4">Kontak &amp; Alamat</h3>
+          <ul class="space-y-2 font-body text-sm text-surface-high">
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-base mt-0.5">location_on</span><span>Jl. Raya Pariwisata Nusantara No. 88, Bandung 40212, Jawa Barat</span></li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-base mt-0.5">call</span><span>(022) 8765-4321</span></li>
+            <li class="flex gap-2"><span class="material-symbols-outlined text-secondary text-base mt-0.5">mail</span><span>info@poltekparnusantara.ac.id</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-title text-base font-semibold text-secondary mb-4">Jam Layanan</h3>
+          <ul class="space-y-2 font-body text-sm text-surface-high mb-4">
+            <li class="flex justify-between gap-4"><span>Senin - Jumat</span><span class="text-white">08.00 - 16.00 WIB</span></li>
+            <li class="flex justify-between gap-4"><span>Sabtu</span><span class="text-white">08.00 - 12.00 WIB</span></li>
+            <li class="flex justify-between gap-4"><span>Minggu</span><span class="text-secondary">Tutup</span></li>
+          </ul>
+          <div class="flex gap-2">
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-base">photo_camera</span></a>
+            <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-secondary hover:text-on-secondary flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-base">play_circle</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-body text-xs sm:text-sm text-surface-high">
+        <p>&copy; 2026 Politeknik Pariwisata Nusantara. Hak Cipta Dilindungi.</p>
+        <p>Terakreditasi Institusi Unggul &bull; BAN-PT</p>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
