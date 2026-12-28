@@ -56,6 +56,25 @@
 
             {{-- CTA & Mobile Toggle --}}
             <div class="flex items-center gap-2 shrink-0">
+                @auth
+                    @if (auth()->user()->isAdmin())
+                        <a
+                            href="{{ route('admin.dashboard') }}"
+                            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-outline-variant bg-surface-lowest text-primary font-label text-sm font-semibold hover:bg-surface-mid transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        >
+                            <span class="material-symbols-outlined text-base" aria-hidden="true">admin_panel_settings</span>
+                            <span>Panel Admin</span>
+                        </a>
+                    @endif
+                @else
+                    <a
+                        href="{{ route('login') }}"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-outline-variant bg-surface-lowest text-on-surface font-label text-sm font-semibold hover:bg-surface-mid hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                        <span class="material-symbols-outlined text-base" aria-hidden="true">login</span>
+                        <span>Login</span>
+                    </a>
+                @endauth
                 <a
                     href="{{ route('wisata.index') }}"
                     class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary font-label text-sm font-semibold hover:bg-primary-deep transition-colors shadow-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
@@ -122,6 +141,25 @@
                 >
                     Jelajahi Wisata Edukasi
                 </a>
+                @auth
+                    @if (auth()->user()->isAdmin())
+                        <a
+                            href="{{ route('admin.dashboard') }}"
+                            class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-outline-variant text-primary font-label text-sm font-semibold hover:bg-surface-mid transition-colors"
+                        >
+                            <span class="material-symbols-outlined text-base" aria-hidden="true">admin_panel_settings</span>
+                            <span>Panel Admin</span>
+                        </a>
+                    @endif
+                @else
+                    <a
+                        href="{{ route('login') }}"
+                        class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-outline-variant text-on-surface font-label text-sm font-semibold hover:bg-surface-mid transition-colors"
+                    >
+                        <span class="material-symbols-outlined text-base" aria-hidden="true">login</span>
+                        <span>Login Admin</span>
+                    </a>
+                @endauth
             </nav>
         </div>
     </div>

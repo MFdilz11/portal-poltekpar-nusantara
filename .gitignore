@@ -8,3 +8,5 @@
 *.key
 mcp.local.json
 .stitch-secrets
+.vercel
+.env*
