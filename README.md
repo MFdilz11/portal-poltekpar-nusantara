@@ -1,63 +1,74 @@
-# Portal Politeknik Pariwisata Nusantara (Project 15)
+# Portal Institusi Politeknik Pariwisata Nusantara (Project 15)
 
-Portal web resmi **Politeknik Pariwisata Nusantara** berbasis **Laravel 13**, **Blade**, **Tailwind CSS v4**, **Alpine.js**, dan **MySQL** (pengembangan lokal) / **PostgreSQL Supabase** (produksi).
+Portal web resmi **Politeknik Pariwisata Nusantara** yang menyajikan informasi akademik, profil kampus, program studi, berita, pengumuman, fasilitas praktik pariwisata/perhotelan, serta modul khusus **Paket Wisata Edukasi dan Galeri** bagi masyarakat umum, sekolah, instansi, dan calon mahasiswa.
+
+---
+
+## Identitas Penyusun
+
+| Keterangan | Detail |
+| :--- | :--- |
+| **Nama** | Muhammad Fadilah |
+| **NIM** | C030325074 |
+| **Kelas** | TI 3A |
+| **Mata Kuliah** | Interaksi Manusia dan Komputer (IMK) — Proyek UAS |
+| **Program Studi** | D3 Teknik Informatika, Jurusan Teknik Elektro |
+| **Institusi** | Politeknik Negeri Banjarmasin (2026) |
+
+---
+
+## Tautan Proyek
+
+| Kebutuhan | Tautan |
+| :--- | :--- |
+| **Aplikasi Online (Vercel)** | [https://portal-poltekpar.vercel.app/](https://portal-poltekpar.vercel.app/) |
+| **Repositori GitHub** | [https://github.com/MFdilz11/portal-poltekpar-nusantara](https://github.com/MFdilz11/portal-poltekpar-nusantara) |
+| **Video Simulasi YouTube (5–8 menit)** | [Isi Link YouTube — status *Unlisted* atau *Public*](https://youtu.be/ISI_LINK_VIDEO_DISINI) |
+
+---
 
 ## Fitur Utama
-- **Halaman Publik:** Beranda (Hero, Sambutan Direktur, Program Studi, Highlight Paket Wisata Edukasi, Cuplikan Galeri, Berita & Pengumuman, Fasilitas Kampus), Profil & Visi Misi, Katalog Paket Wisata Edukasi dengan filter kategori/pencarian & modal lightbox galeri, serta Detail Paket.
-- **Panel Admin (`/admin`):** Autentikasi berbasis sesi + hak akses peran (`admin` / `user`), Dashboard statistik database, serta CRUD penuh untuk Paket Wisata Edukasi (`tour_packages`), Galeri Wisata (`tour_galleries`), Program Studi, Berita, Pengumuman, dan Fasilitas.
 
-## Cara Menjalankan Secara Lokal
-1. Salin `.env.example` menjadi `.env` dan sesuaikan koneksi database MySQL (`portal_poltekpar`).
-2. Pasang dependensi & bangun aset frontend:
-   ```powershell
+### Publik (tanpa login)
+- **Informasi Kampus:** Hero section, Sambutan Direktur, Visi & Misi, Program Studi, Berita Kampus (lengkap dengan halaman detail), Pengumuman, Fasilitas Praktik, dan Footer resmi.
+- **Paket Wisata Edukasi:** Katalog paket wisata edukasi dengan fitur pencarian nama paket, filter kategori, dan halaman detail paket (deskripsi, durasi, tarif, minimal peserta, lokasi/aktivitas, fasilitas, kontak info, dan status ketersediaan).
+- **Galeri Wisata Edukasi:** Dokumentasi foto kegiatan dengan filter kategori/paket dan pratinjau *lightbox* menggunakan Alpine.js.
+- **Responsif:** Tampilan disesuaikan untuk perangkat mobile (`360 px`) dan desktop (`1366 px`) dengan palet warna *Deep Ocean Teal* (`#0F4C5C`) dan *Warm Sand Gold* (`#D99B26`).
+
+### Admin (wajib login)
+- Autentikasi login/logout yang aman dan dashboard ringkasan statistik.
+- Pengelolaan (CRUD) **Paket Wisata Edukasi (`tour_packages`)**, **Galeri (`tour_galleries`)**, Berita, Pengumuman, Program Studi, Fasilitas, dan Profil Institusi.
+
+---
+
+## Teknologi & Struktur Basis Data
+
+- **Backend:** Laravel 13 (PHP 8.3+, Composer)
+- **Frontend:** Blade, Tailwind CSS, Alpine.js, Vite
+- **Database:** MySQL (lokal `portal_poltekpar`) & PostgreSQL di Supabase (produksi)
+- **Hosting:** Vercel
+- **Desain & Alur Kerja:** Google Stitch (MCP), OpenCode, Antigravity IDE
+- **Tabel Utama:** `tour_packages`, `tour_galleries`, `users`, `news`, `announcements`, `study_programs`, `facilities`, `site_profiles` (+ tabel bawaan Laravel `cache` dan `jobs`).
+
+---
+
+## Struktur Folder Utama
+
+- `design/` — Aset desain hasil ekspor dari Google Stitch (termasuk token & HTML acuan).
+- `docs/` — Dokumentasi proyek (`PRD.md`, berkas *prompt*, dan `screenshots/`).
+- `prototype-html/` — Prototipe HTML statis hasil inisialisasi awal.
+- `app/`, `database/`, `resources/`, `routes/` — Kode sumber aplikasi Laravel 13.
+
+---
+
+## Menjalankan Proyek Secara Lokal
+
+1. Salin `.env.example` menjadi `.env`, lalu sesuaikan konfigurasi database MySQL lokal.
+2. Pasang dependensi dan jalankan aplikasi:
+   ```bash
    composer install
    npm install
+   php artisan key:generate
+   php artisan migrate --seed
    npm run build
-   ```
-3. Buat symbolic link storage, jalankan migrasi dan seeder:
-   ```powershell
-   php artisan storage:link
-   php artisan migrate:fresh --seed
-   ```
-4. Jalankan server lokal:
-   ```powershell
    php artisan serve
-   ```
-5. Buka `http://127.0.0.1:8000` (publik) atau `http://127.0.0.1:8000/login` (panel admin).
-
-## Akun Demo Lokal (Seeder)
-> Hanya untuk pengujian di environment lokal. Nilai dapat diubah melalui variabel `ADMIN_DEMO_EMAIL`, `ADMIN_DEMO_PASSWORD`, dan `USER_DEMO_PASSWORD` di `.env` sebelum menjalankan seeder.
-
-- **Administrator (`/admin`):**
-  - Email: `admin@poltekparnusantara.ac.id`
-  - Kata sandi default: `Poltekpar2026!`
-- **Pengguna Non-Admin (uji penolakan akses `403` ke `/admin`):**
-  - Email: `pengguna@poltekparnusantara.ac.id`
-  - Kata sandi default: `Pengguna2026!`
-
-## Deployment Online (Vercel + PostgreSQL Supabase)
-Proyek ini telah dilengkapi `vercel.json`, `api/index.php`, dan `.vercelignore` untuk deployment ke Vercel:
-
-1. **Siapkan Database PostgreSQL di Supabase:**
-   - Buat proyek baru di [Supabase](https://supabase.com) dan catat kredensial koneksi PostgreSQL (`Host`, `Port`, `Database`, `User`, `Password`).
-   - Jalankan migrasi dan seeder ke database Supabase dari lokal (pastikan ekstensi PHP `pdo_pgsql` aktif):
-     ```powershell
-     php artisan migrate --seed --force
-     ```
-2. **Deploy ke Vercel:**
-   - Push repositori ke GitHub (pastikan `.env` tidak ikut ter-commit).
-   - Import repositori di dashboard [Vercel](https://vercel.com).
-   - Tambahkan **Environment Variables** di Project Settings Vercel:
-     - `APP_NAME="Politeknik Pariwisata Nusantara"`
-     - `APP_ENV=production`
-     - `APP_DEBUG=false`
-     - `APP_KEY=<hasil dari php artisan key:generate --show>`
-     - `APP_URL=https://<domain-anda>.vercel.app`
-     - `DB_CONNECTION=pgsql`
-     - `DB_HOST=<host-supabase>`
-     - `DB_PORT=5432`
-     - `DB_DATABASE=postgres`
-     - `DB_USERNAME=postgres`
-     - `DB_PASSWORD=<password-supabase>`
-     - `DB_SSLMODE=require`
-   - Klik **Deploy**. Setelah selesai, portal dapat diakses publik melalui URL Vercel Anda.
